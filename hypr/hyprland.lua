@@ -91,7 +91,7 @@ hl.config({
 		shadow = {
 			enabled = true,
 			range = 5,
-			render_power = 5,
+			render_power = 2,
 			color = 0xee1a1a1a,
 		},
 
