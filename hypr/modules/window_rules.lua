@@ -47,15 +47,31 @@ function M.setup(hl)
 		float = true,
 	})
 
-	-- yazi rule 600x400
+	-- yazi floating window 900x600
 	hl.window_rule({
 		name = "yazi",
 		match = { class = "yazi" },
 
-		-- width = 600,
-	 --    height = 400,
-        -- move = "center",
-        float = true,
+		float = true,
+		size = "900 600",
+	})
+
+	-- waypaper floating window 900x600
+	hl.window_rule({
+		name = "waypaper",
+		match = { class = "waypaper" },
+
+		float = true,
+		size = "900 600",
+	})
+
+	-- thunar floating window 900x600
+	hl.window_rule({
+		name = "thunar",
+		match = { class = "thunar" },
+
+		float = true,
+		size = "900 600",
 	})
 end
 
