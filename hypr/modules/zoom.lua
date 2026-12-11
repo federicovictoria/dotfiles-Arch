@@ -38,13 +38,14 @@ function M.setup(hl)
 		zoom(nil)
 	end)
 
-	-- Aumentar zoom
+	-- Aumentar zoom (tecla "+" del teclado numérico)
 	hl.bind("SUPER + KP_ADD", function()
 		zoom(ZOOM_STEP)
 	end)
 
-	-- Reducir zoom
-	hl.bind("SUPER + minus", function()
+	-- Reducir zoom (tecla "-" del teclado numérico; "minus" no está
+	-- permitido en el esquema, ver hypr/KEYBINDS.md)
+	hl.bind("SUPER + KP_SUBTRACT", function()
 		zoom(-ZOOM_STEP)
 	end)
 end
