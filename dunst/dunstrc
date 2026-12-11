@@ -1,102 +1,259 @@
-[global]
-    # Monitor y Posición
-    monitor = 0
-    follow = mouse
-    geometry = "360x6-20+50"
-    origin = top-right
-    offset = 20x50
-    notification_limit = 5
+##############################################################################
+#  DUNST - Config completa (tema Hyprland / Catppuccin Mocha + acento #7aa2f7)
+#  Compatible con Wayland/Hyprland y X11. Basada en dunst(1)/dunstrc(5).
+#
+#  Nota: dunst NO admite comentarios en la misma línea que un valor,
+#  todos los comentarios van en su propia línea.
+##############################################################################
 
-    # Apariencia Visual
+[global]
+    # ── Monitor y Posición ────────────────────────────────────────────────
+    monitor = 0
+    # none / mouse / keyboard
+    follow = mouse
+    # top-left / top-center / top-right / bottom-* / left-center / center / right-center
+    origin = top-right
+    # margen (horizontal, vertical) desde la esquina — mismo sitio que antes
+    offset = (20, 50)
+    # ancho fijo (equivale al 360 del geometry viejo)
+    width = 360
+    # alto dinámico: entre 6 y 600 px
+    height = (6, 600)
+    # máx. notificaciones visibles a la vez
+    notification_limit = 5
+    # muestra cuántas notificaciones ocultas quedan en cola
+    indicate_hidden = true
+    # escala HiDPI en X11 (0 = auto-detección)
+    scale = 0
+
+    # ── Wayland / Hyprland ────────────────────────────────────────────────
+    # capa: se dibuja sobre ventanas fullscreen
+    layer = overlay
+    # dejar que dunst use la salida nativa de Wayland
+    force_xwayland = false
+
+    # ── Transparencia ─────────────────────────────────────────────────────
+    # En Wayland la transparencia se hace con el canal alpha de los colores
+    # (#RRGGBBAA). 'transparency' solo funciona en X11 (respaldo).
+    transparency = 30
+
+    # ── Apariencia / disposición ──────────────────────────────────────────
+    # hueco entre notificaciones (estilo Hyprland); si > 0 ignora separator
+    gap_size = 6
+    # grosor de la línea separadora (ignorado con gap_size > 0)
+    separator_height = 2
+    # margen vertical interno
+    padding = 16
+    # margen horizontal interno
+    horizontal_padding = 18
+    # espacio entre icono y texto
+    text_icon_padding = 12
+    # grosor del borde (0 = sin borde)
+    frame_width = 2
+    # esquinas redondeadas en px
+    corner_radius = 12
+    # none / all / top / bottom / left / right / top-left / ...
+    corners = all
+    # auto / foreground / frame / "#RRGGBB"
+    separator_color = frame
+
+    # ── Barra de progreso ─────────────────────────────────────────────────
     progress_bar = true
     progress_bar_height = 8
     progress_bar_frame_width = 1
     progress_bar_min_width = 150
     progress_bar_max_width = 300
+    # left / center / right
+    progress_bar_horizontal_alignment = center
+    progress_bar_corner_radius = 4
+    # none / all / top / bottom / left / right / ...
+    progress_bar_corners = all
 
-    indicate_hidden = yes
+    # ── Colores base (tema Hyprland) ──────────────────────────────────────
+    # acento violeta-azul (mismo que wofi)
+    frame_color = "#7aa2f7"
 
-    # Transparencia: 30% de transparencia (0.7 de opacidad)
-    transparency = 30
-
-    separator_height = 2
-    padding = 16
-    horizontal_padding = 18
-    text_icon_padding = 12
-    frame_width = 2
-    
-    # Bordes redondeados integrados
-    corner_radius = 12
-
-    # Colores base (Cian Neón / Azul Neón del fondo de Arch)
-    frame_color = "#00f0ff"
-    separator_color = "frame"
-
-    # Tipografía y Formato
+    # ── Tipografía y formato ──────────────────────────────────────────────
     font = Inter 12
+    # px extra entre líneas (0 = desactivado)
     line_height = 4
+    # full / strip / no
     markup = full
+    # %s = título, %b = cuerpo, %a = app, %p = progreso...
     format = "<b>%s</b>\n%b"
+    # left / center / right
     alignment = left
+    # top / center / bottom
     vertical_alignment = center
+    # muestra "hace X" si la notif. tiene más de 60s (-1 = desactivado)
     show_age_threshold = 60
+    # start / middle / end
     ellipsize = middle
-    ignore_newline = no
-    stack_duplicates = true
-    hide_duplicate_count = false
-    show_indicators = yes
+    # corta líneas largas expandiendo la altura
+    word_wrap = true
+    # true = reemplaza los saltos de línea por espacios
+    ignore_newline = false
 
-    # Iconos
+    # ── Comportamiento ────────────────────────────────────────────────────
+    # true / false / id / urgency_ascending / urgency_descending / update
+    sort = urgency_descending
+    # apila notificaciones duplicadas
+    stack_duplicates = true
+    # false = muestra el contador "(2)", "(3)"...
+    hide_duplicate_count = false
+    # muestra (A) si tiene acciones y (U) si tiene URLs
+    show_indicators = true
+    # 0 = desactivado; ej. "5m" = no auto-cierra si estás inactivo
+    idle_threshold = 0
+    # true = ignora el timeout que manda la app por dbus
+    ignore_dbusclose = false
+    # nivel de pausa al arrancar (0-100)
+    default_pause_level = 0
+
+    # ── Iconos ────────────────────────────────────────────────────────────
+    # lookup recursivo por tema (mucho más simple que listas de rutas)
+    enable_recursive_icon_lookup = true
+    # nombre del directorio del tema, no el nombre "amigable"
+    icon_theme = Papirus-Dark
+    # rutas de respaldo si el lookup recursivo no encuentra el icono
+    icon_path = /usr/share/icons/Papirus-Dark/16x16/status/:/usr/share/icons/Papirus-Dark/16x16/devices/
+    # left / right / top / off
     icon_position = left
     min_icon_size = 32
     max_icon_size = 48
-    icon_path = /usr/share/icons/Papirus-Dark/16x16/status/:/usr/share/icons/Papirus-Dark/16x16/devices/
+    # esquinas redondeadas del icono en px (0 = desactivado)
+    icon_corner_radius = 8
+    # none / all / top / bottom / left / right / ...
+    icon_corners = all
 
-    # Interacción con Ratón (Clic para abrir/enfocar aplicación Flatpak o nativa)
-    mouse_left_click = action, close_current
+    # ── Ratón ─────────────────────────────────────────────────────────────
+    # none / do_action / open_url / close_current / close_all / context / context_all
+    # middle click invoca la acción por defecto de la notificación
+    mouse_left_click = do_action, close_current
     mouse_middle_click = do_action, close_current
     mouse_right_click = close_current
 
-    # Historia
-    sticky_history = yes
+    # ── Historial ─────────────────────────────────────────────────────────
+    # las notif. recuperadas del historial no auto-expiran
+    sticky_history = true
+    # máx. notif. guardadas en historial
     history_length = 20
 
-    # Misceláneos
+    # ── Integración ───────────────────────────────────────────────────────
+    # menú contextual (dmenu-compatible)
     dmenu = /usr/bin/rofi -dmenu -p dunst:
+    # navegador para abrir URLs
     browser = /usr/bin/xdg-open
+    # corre los scripts aunque la notif. se suprima con format = ""
     always_run_script = true
+    # título WM_X11 de la ventana de notificaciones
     title = Dunst
+    # clase WM_CLASS de la ventana de notificaciones
     class = Dunst
+    # regex POSIX en las reglas (recomendado; si no, se usa fnmatch)
+    enable_posix_regex = true
 
-#================================>
-# NIVELES DE URGENCIA / COLORES (Futurista / Cian)
-#================================>
+    # ── Atajos de teclado (SOLO X11) ──────────────────────────────────────
+    # En Wayland no se pueden escuchar atajos globales: usa dunstctl con
+    # tus keybinds de Hyprland, p. ej.:
+    #   bind = SUPER, N, exec, dunstctl history
+    #   bind = SUPER SHIFT, N, exec, dunstctl close-all
+    # close = ctrl+space
+    # close_all = ctrl+shift+space
+    # history = ctrl+grave
+    # context = ctrl+shift+period
+
+[experimental]
+    # pausa el timeout al pasar el ratón por encima (solo Wayland)
+    pause_on_mouse_over = true
+    # usa DPI distinto por monitor (solo X11)
+    per_monitor_dpi = false
+
+##############################################################################
+#  NIVELES DE URGENCIA
+#  (background, foreground, highlight, timeout, frame_color, icon,
+#   override_pause_level)
+##############################################################################
 
 [urgency_low]
-    # Negro azulado profundo con texto blanco nítido y borde azul cian suave
-    background = "#050b14"
-    foreground = "#ffffff"
-    frame_color = "#0077b6"
+    # base al 90% (alpha para Wayland)
+    background = "#1e1e2ee6"
+    # subtexto
+    foreground = "#a6adc8"
+    # color de la barra de progreso
+    highlight = "#7aa2f7"
+    # borde sutil (overlay)
+    frame_color = "#585b70"
     timeout = 5
+    override_pause_level = 0
 
 [urgency_normal]
-    # Fondo obscuro con brillo cian neón en los bordes
-    background = "#07101e"
-    foreground = "#ffffff"
-    frame_color = "#00f0ff"
+    # base al 94%
+    background = "#1e1e2ef0"
+    # texto principal
+    foreground = "#cdd6f4"
+    # barra de progreso con degradado violeta
+    highlight = "#7aa2f7, #ba9cf8"
+    # acento Hyprland
+    frame_color = "#7aa2f7"
     timeout = 8
+    override_pause_level = 30
 
 [urgency_critical]
-    # Magenta neón/Rojo para alertas importantes
-    background = "#14050b"
-    foreground = "#ffffff"
-    frame_color = "#ff0055"
+    background = "#1e1e2ef5"
+    # rojo catppuccin
+    foreground = "#f38ba8"
+    highlight = "#f38ba8, #eba0ac"
+    frame_color = "#f38ba8"
+    # 0 = no expira, se cierra a mano
     timeout = 0
+    override_pause_level = 60
+    icon = /usr/share/icons/Papirus-Dark/48x48/status/dialog-error.svg
 
-#================================>
-# REGLAS PARA FLATPAKS Y REDES
-#================================>
+##############################################################################
+#  REGLAS (se aplican en orden; todas las condiciones deben cumplirse)
+#  Filtros: appname, body, category, desktop_entry, icon, msg_urgency,
+#           stack_tag, summary, match_transient, match_dbus_timeout
+#  Acciones: background, foreground, highlight, format, frame_color,
+#            timeout, urgency, icon*, skip_display, history_ignore,
+#            set_stack_tag, set_transient, fullscreen, word_wrap...
+##############################################################################
 
-[flatpak_apps]
-    desktop_entry = "^org\.telegram\.desktop|^com\.discordapp\.Discord|^org\.mozilla\.firefox|^com\.brave\.Browser"
-    script = ""
+# ── Apps de mensajería: más tiempo en pantalla ────────────────────────────
+[messaging]
+    desktop_entry = "^(org\.telegram\.desktop|com\.discordapp\.Discord|im\.riot\.riot)$"
+    timeout = 12
+    frame_color = "#7aa2f7"
+
+# ── Navegadores: notificaciones de descarga ───────────────────────────────
+[browsers]
+    desktop_entry = "^(org\.mozilla\.firefox|com\.brave\.Browser|google-chrome|chromium)$"
+    timeout = 8
+
+# ── Volumen / brillo: una sola notif. visible, se va actualizando ────────
+[volume]
+    appname = "(wpctl|pavucontrol|brightnessctl|Volume|Brightness)"
+    set_stack_tag = "status"
+    timeout = 2
+
+# ── Batería / errores críticos: permanentes ───────────────────────────────
+[critical_system]
+    msg_urgency = critical
+    timeout = 0
+    frame_color = "#f38ba8"
+
+# ── Notificaciones transient (p. ej. OSD de volumen): cortas ──────────────
+[transient]
+    match_transient = true
+    timeout = 3
+
+# ── Spotify: sólo el título en cursiva ────────────────────────────────────
+[spotify_now]
+    desktop_entry = "com\.spotify\.client"
+    format = "<i>%s</i>"
+    timeout = 5
+
+# ── Fullscreen: retrasar en vez de tapar lo que estás viendo ──────────────
+[fullscreen_delay]
+    # delay / show / pushback / suppress
+    fullscreen = delay
