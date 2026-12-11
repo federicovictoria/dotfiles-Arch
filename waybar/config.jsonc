@@ -1,54 +1,140 @@
-
 {
     "layer": "top",
     "position": "top",
     "exclusive": true,
     "mode": "dock",
+
+    // Izquierda: app activa + reloj + monitoreo del sistema
     "modules-left": [
+        "hyprland/window",
         "clock",
         "cpu",
-        "backlight",
-        "backlight/slider"
+        "memory",
+        "temperature"
     ],
-    
-   "modules-center":  [ "hyprland/workspaces",],
-    
+
+    // Regla de distribución: los workspaces SIEMPRE en el centro.
+    // Por defecto hyprland/workspaces solo muestra los ocupados (con ventanas).
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+
+    // Derecha: red, volumen, brillo y bandeja del sistema
     "modules-right": [
-        "hyprland/language",
+        "network",
         "pulseaudio",
         "pulseaudio/slider",
+        "backlight",
+        "backlight/slider",
         "tray"
     ],
 
-
+    /* ---------------------------------------------------------- */
+    /* Workspaces (Hyprland)                                      */
+    /* ---------------------------------------------------------- */
     "hyprland/workspaces": {
-	    "format": "{icon}",
-	    "format-icons": {
-		    "active": " ",
-		    "default": " "
-	    }
+        "format": "{name}",
+        "sort-by": "number",
+        "tooltip": true
     },
 
+    /* ---------------------------------------------------------- */
+    /* App / ventana activa                                        */
+    /* ---------------------------------------------------------- */
+    "hyprland/window": {
+        // {class} = nombre estable de la app (kitty, firefox...).
+        // Si prefieres el título de la ventana: "format": "{title}"
+        "format": "{class}",
+        "max-length": 30,
+        "separate-outputs": true,
+        "fallback": " "
+    },
 
+    /* ---------------------------------------------------------- */
+    /* Hora                                                        */
+    /* ---------------------------------------------------------- */
     "clock": {
-        "format-alt": "{:%a, %d. %b  %H:%M}"
+        "interval": 60,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d %B %Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "today": "<span color='#bb9af7'><b>{}</b></span>"
+            }
+        }
     },
 
+    /* ---------------------------------------------------------- */
+    /* Monitoreo: CPU / RAM / Temperatura                          */
+    /* ---------------------------------------------------------- */
+    "cpu": {
+        "interval": 5,
+        "format": "{usage}% ",
+        "tooltip-format": "CPU: {usage}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "{percentage}% 󰍛",
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+        "states": {
+            "warning": 75,
+            "critical": 90
+        }
+    },
+
+    "temperature": {
+        "interval": 5,
+        // CPU AMD: lee k10temp (Tctl). Verifica con: cat /sys/class/hwmon/hwmon*/name
+        // Si usas Intel, cambia a "k10temp" -> "coretemp".
+        "hwmon-by-name": "k10temp",
+        "input-filename": "temp1_input",
+        "warning-threshold": 70,
+        "critical-threshold": 85,
+        "format": "{temperatureC}°C ",
+        "format-warning": "{temperatureC}°C ",
+        "format-critical": "{temperatureC}°C ",
+        "tooltip-format": "Temperatura del procesador"
+    },
+
+    /* ---------------------------------------------------------- */
+    /* Red (WiFi / Ethernet)                                       */
+    /* ---------------------------------------------------------- */
+    "network": {
+        "interval": 5,
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": "󰊗 {ipaddr}",
+        "format-disconnected": "󰖪 ",
+        "format-disabled": "󰖪 ",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname} ({ipaddr})",
+        "tooltip-format-disconnected": "Sin conexión",
+        "max-length": 30,
+        "on-click": "nm-connection-editor"
+    },
+
+    /* ---------------------------------------------------------- */
+    /* Volumen (con slider)                                        */
+    /* ---------------------------------------------------------- */
     "pulseaudio": {
         "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
         "format-muted": "󰝟 ",
         "format-icons": {
-            "alsa_output.pci-0000_00_1f.3.analog-stereo": " ",
-            "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": " ",
-            "headphone": " ",
+            "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
+            "headphone": "",
             "hands-free": " 󱡬 ",
-            "headset": " ",
-            "phone": " ",
-            "phone-muted": " ",
-            "portable": " ",
-            "car": " ",
-            "default": ["󰝟 ", " ", " "]
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰝟 ", "", ""]
         },
         "scroll-step": 1,
         "on-click": "pavucontrol",
@@ -61,25 +147,29 @@
         "orientation": "horizontal"
     },
 
-    "cpu": {
-        "interval": 10,
-        "format": "{usage}%  ",
-        "max-length": 10
+    /* ---------------------------------------------------------- */
+    /* Brillo (con slider)                                         */
+    /* ---------------------------------------------------------- */
+    // Sin "device": waybar detecta automáticamente /sys/class/backlight/
+    // (en este equipo: amdgpu_bl1). Usa "amdgpu_bl1" o "intel_backlight"
+    // solo si quieres forzar uno concreto.
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": [" ", " ", " ", " ", ""]
+        // Para controlar el brillo con el scroll instala brightnessctl y añade:
+        // "on-scroll-up": "brightnessctl set +5%",
+        // "on-scroll-down": "brightnessctl set 5%-"
     },
 
-    // "network": {
-    //     "format": "{ifname}",
-    //     "format-wifi": "   {signalStrength}% ",
-    //     "format-ethernet": "{ipaddr}/{cidr}  󰊗 ",
-    //     "format-disconnected": "󰖪 ", //An empty format will hide the module.
-    //     "tooltip-format": "{ifname} via {gwaddr} 󰊗 ",
-    //     "tooltip-format-wifi": "{essid} ({signalStrength}%)   ",
-    //     "tooltip-format-ethernet": "{ifname}  ",
-    //     "tooltip-format-disconnected": "Disconnected",
-    //     "max-length": 50
-    // },
+    "backlight/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
 
-
+    /* ---------------------------------------------------------- */
+    /* Bandeja del sistema (tray)                                  */
+    /* ---------------------------------------------------------- */
     "tray": {
         "icon-size": 21,
         "spacing": 10,
@@ -87,29 +177,5 @@
             "blueman": "bluetooth",
             "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
         }
-    },
-
-    "backlight": {
-        "device": "intel_backlight",
-        "format": "{percent}% {icon}",
-        "format-icons": [ " ", " ", "󰖨 ", " ", ""]
-    },
-
-
-    "backlight/slider": {
-        "min": 0,
-        "max": 100,
-        "orientation": "horizontal",
-        "device": "intel_backlight"
-    },
-
-    "hyprland/language": {
-        "format": "<span>󰌌</span> {}",
-        "format-en": "US Intl",
-        "format-es": "ES",
-        "keyboard-name": "at-translated-set-2-keyboard" 
-        // Nota: Si no aparece, usa 'hyprctl devices' para confirmar el nombre de tu teclado.
     }
-
-
 }

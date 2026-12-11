@@ -14,6 +14,9 @@ window#waybar {
 /* Contenedores de Módulos (Estilo Pastilla) */
 #clock,
 #cpu,
+#memory,
+#temperature,
+#window,
 #backlight,
 #workspaces,
 #network,
@@ -63,6 +66,11 @@ window#waybar {
     color: #565f89;
 }
 
+/* Hover suave (antes de .active/.urgent para no pisar esos colores) */
+#workspaces button:hover {
+    color: #c0caf5;
+}
+
 #workspaces button.active {
     color: #bb9af7; /* Morado para el activo */
 }
@@ -75,10 +83,38 @@ window#waybar {
 #clock {
     color: #7aa2f7; /* Azul claro */
     font-weight: bold;
+    font-feature-settings: "tnum"; /* Dígitos de ancho fijo */
+}
+
+#window {
+    color: #c0caf5; /* Blanco suave para el nombre de la app */
+    font-weight: 600;
 }
 
 #cpu {
     color: #9ece6a; /* Verde terminal */
+}
+
+#memory {
+    color: #7dcfff; /* Cian claro */
+}
+
+#temperature {
+    color: #ff9e64; /* Naranja caliente */
+}
+
+/* Estados de alerta (CPU / RAM / Temperatura) */
+#cpu.warning,
+#memory.warning,
+#temperature.warning {
+    color: #e0af68; /* Ámbar: atención */
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical {
+    color: #f7768e; /* Rojo: crítico */
+    font-weight: bold;
 }
 
 #backlight {
@@ -110,21 +146,5 @@ window#waybar {
     background: transparent;
     margin: 0;
     padding: 0;
-}
-
-#language {
-    background: rgba(26, 27, 38, 0.85); /* Coincide con tu terminal y otros módulos */
-    color: #7aa2f7; /* Un azul suave para diferenciarlo del audio */
-    padding: 2px 12px;
-    margin: 4px 4px;
-    border-radius: 12px;
-    border: 1px solid rgba(122, 162, 247, 0.3);
-    font-weight: 600;
-}
-
-#language span {
-    font-family: "IosevkaNF"; /* Para que el icono de teclado se vea perfecto */
-    color: #bb9af7; /* El icono en morado para darle un toque de diseño */
-    margin-right: 4px;
 }
 
