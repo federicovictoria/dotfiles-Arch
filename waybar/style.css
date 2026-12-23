@@ -21,6 +21,9 @@ window#waybar {
 #workspaces,
 #network,
 #pulseaudio,
+#custom-language,
+#custom-keyboard,
+#custom-wallpaper,
 #tray {
     background: rgba(26, 27, 38, 0.85); /* Fondo oscuro suave inspirado en tu terminal */
     padding: 2px 12px;
@@ -135,6 +138,19 @@ window#waybar {
 
 #pulseaudio.muted {
     color: #565f89;
+}
+
+#custom-language {
+    color: #7dcfff;
+    font-weight: bold;
+}
+
+#custom-keyboard {
+    color: #9ece6a;
+}
+
+#custom-wallpaper {
+    color: #bb9af7;
 }
 
 #tray {

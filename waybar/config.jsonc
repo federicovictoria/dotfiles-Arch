@@ -19,13 +19,16 @@
         "hyprland/workspaces"
     ],
 
-    // Derecha: red, volumen, brillo y bandeja del sistema
+    // Derecha: idioma/teclado, red, volumen, brillo y bandeja del sistema
     "modules-right": [
+        "custom/language",
+        "custom/keyboard",
         "network",
         "pulseaudio",
         "pulseaudio/slider",
         "backlight",
         "backlight/slider",
+        "custom/wallpaper",
         "tray"
     ],
 
@@ -165,6 +168,39 @@
         "min": 0,
         "max": 100,
         "orientation": "horizontal"
+    },
+
+    /* ---------------------------------------------------------- */
+    /* Idioma y teclado (selector con wofi)                        */
+    /* ---------------------------------------------------------- */
+    "custom/language": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/hypr/scripts/input.sh status language",
+        "interval": 30,
+        "signal": 8,
+        "tooltip": true,
+        "on-click": "~/.config/hypr/scripts/input.sh menu language"
+    },
+
+    "custom/keyboard": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/hypr/scripts/input.sh status keyboard",
+        "interval": 30,
+        "signal": 8,
+        "tooltip": true,
+        "on-click": "~/.config/hypr/scripts/input.sh menu keyboard"
+    },
+
+    /* ---------------------------------------------------------- */
+    /* Fondo de pantalla (selector con wofi)                        */
+    /* ---------------------------------------------------------- */
+    "custom/wallpaper": {
+        "format": "󰸉",
+        "tooltip": true,
+        "tooltip-format": "Cambiar fondo de pantalla",
+        "on-click": "~/.config/hypr/scripts/wallpaper.sh"
     },
 
     /* ---------------------------------------------------------- */
