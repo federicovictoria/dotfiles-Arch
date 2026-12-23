@@ -65,3 +65,10 @@ eval "$(fzf --zsh)"z
 export PATH=$HOME/.local/bin:$PATH
 export PAM_KWALLET_DISABLE=1
 export SSH_AUTH_SOCK
+
+# bun completions
+[ -s "/home/fer/.bun/_bun" ] && source "/home/fer/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
