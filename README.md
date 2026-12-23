@@ -1,4 +1,4 @@
-<h1 style="text-align: center;"> Fede Arch </h1>
+# Fede Arch
 
 Un entorno de escritorio moderno, fluido y minimalista para **Arch Linux** usando **Hyprland**, diseñado con una estética cian neón, azul profundo y transparencias elegantes.
 
@@ -6,7 +6,6 @@ Un entorno de escritorio moderno, fluido y minimalista para **Arch Linux** usand
 ![WM-Hyprland](https://img.shields.io/badge/WM-Hyprland-00f0ff?style=for-the-badge&logo=hyprland)
 ![Shell-Bash/Zsh](https://img.shields.io/badge/Shell-Bash%20%2F%20Zsh-4EAA25?style=for-the-badge&logo=gnu-bash)
 
-![arch](/assets/arch.png)
 ---
 
 
