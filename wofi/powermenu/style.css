@@ -1,0 +1,94 @@
+/* ==========================================================================
+   WOFI - MENÚ DE SESIÓN (power menu) - ESTILO PROPIO
+   --------------------------------------------------------------------------
+   Misma estética glassy / violet accent que el wofi principal, pero
+   compacta: 4 opciones con el icono teñido con pango markup.
+   ========================================================================== */
+
+* {
+    font-family: 'Inter', 'FiraCode Nerd Font', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Ventana Principal */
+window {
+    margin: 0px;
+    background-color: rgba(17, 17, 27, 0.92);
+    border: 1px solid rgba(122, 162, 247, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Contenedor Interno */
+#outer-box {
+    margin: 12px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+/* Campo de Búsqueda (Input) */
+#input {
+    margin: 0px 0px 10px 0px;
+    padding: 10px 14px;
+    border: 1px solid rgba(122, 162, 247, 0.25);
+    border-radius: 10px;
+    color: #cdd6f4;
+    background-color: rgba(30, 30, 46, 0.7);
+}
+
+#input:focus {
+    border: 1px solid #7aa2f7;
+    box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.2);
+}
+
+/* Lista de opciones */
+#scroll {
+    margin: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#inner-box {
+    background-color: transparent;
+    border: none;
+}
+
+#entry {
+    margin: 3px 0px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+}
+
+#text {
+    margin: 0px 0px 0px 12px;
+    border: none;
+    color: #cdd6f4;
+}
+
+/* Opción seleccionada (hover / foco) */
+#entry:selected {
+    background-color: rgba(122, 162, 247, 0.18);
+    border-radius: 12px;
+}
+
+#entry:selected #text {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Barra de Desplazamiento */
+#scroll handle {
+    margin: 0px 3px;
+    border-radius: 8px;
+    background-color: rgba(69, 71, 90, 0.6);
+}
+
+#scroll handle:hover {
+    background-color: #7aa2f7;
+}

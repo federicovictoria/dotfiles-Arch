@@ -1,0 +1,34 @@
+# ==========================================================================
+# WOFI - MENÚ DE SESIÓN (power menu) - configuración propia
+# --------------------------------------------------------------------------
+# Se usa SOLO con el módulo custom/power de Waybar, lanzado por
+# ~/.config/hypr/scripts/powermenu.sh mediante:
+#
+#   wofi --dmenu --conf ~/.config/wofi/powermenu/config \
+#        --style ~/.config/wofi/powermenu/style.css
+#
+# El resto de wofi (lanzador de apps) sigue usando ~/.config/wofi/config
+# ==========================================================================
+
+show=dmenu
+width=320
+lines=4
+location=center
+
+# prompt=Sesión
+filter_rate=100
+insensitive=true
+hide_scroll=true
+no_actions=true
+no_custom_entry=true
+
+# Los iconos vienen como marcado pango (<span color='...'></span>)
+allow_markup=true
+# Que la búsqueda ignore el marcado: teclear "apagar" sigue funcionando
+parse_search=true
+allow_images=false
+
+# Sin caché: la lista siempre es la misma y fresca
+cache_file=/dev/null
+single_click=true
+close_on_focus_loss=true

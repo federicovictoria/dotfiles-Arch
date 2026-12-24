@@ -24,6 +24,7 @@ window#waybar {
 #custom-language,
 #custom-keyboard,
 #custom-wallpaper,
+#custom-power,
 #tray {
     background: rgba(26, 27, 38, 0.85); /* Fondo oscuro suave inspirado en tu terminal */
     padding: 2px 12px;
@@ -154,7 +155,17 @@ window#waybar {
 }
 
 #tray {
+    margin-right: 0;
+}
+
+/* Menú de sesión: el módulo que cierra la barra por la derecha */
+#custom-power {
+    color: #f7768e; /* Rojo de apagado */
     margin-right: 8px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
 }
 
 /* Eliminar márgenes de los sliders para que no ocupen espacio vertical extra */

@@ -26,9 +26,9 @@ json_escape() {
 
 print_json() {
     local text tooltip class
-    text="$(json_escape "$1")"
-    tooltip="$(json_escape "$2")"
-    class="$(json_escape "$3")"
+    text=" $(json_escape "$1")"
+    tooltip=" $(json_escape "$2 ")"
+    class=" $(json_escape "$3") "
     printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$text" "$tooltip" "$class"
 }
 

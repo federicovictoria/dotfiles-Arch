@@ -8,6 +8,8 @@
     "modules-left": [
         "hyprland/window",
         "clock",
+        "custom/language",
+        "custom/keyboard",
         "cpu",
         "memory",
         "temperature"
@@ -19,17 +21,16 @@
         "hyprland/workspaces"
     ],
 
-    // Derecha: idioma/teclado, red, volumen, brillo y bandeja del sistema
+    // Derecha: idioma/teclado, red, volumen, brillo, bandeja y menú de sesión
     "modules-right": [
-        "custom/language",
-        "custom/keyboard",
         "network",
         "pulseaudio",
         "pulseaudio/slider",
         "backlight",
         "backlight/slider",
         "custom/wallpaper",
-        "tray"
+        "tray",
+        "custom/power"
     ],
 
     /* ---------------------------------------------------------- */
@@ -100,8 +101,9 @@
         "input-filename": "temp1_input",
         "warning-threshold": 70,
         "critical-threshold": 85,
-        "format": "{temperatureC}°C ",
+        "format": "  {temperatureC}°C ",
         "format-warning": "{temperatureC}°C ",
+        // "format-icon": [ "", "", "1"],
         "format-critical": "{temperatureC}°C ",
         "tooltip-format": "Temperatura del procesador"
     },
@@ -111,7 +113,7 @@
     /* ---------------------------------------------------------- */
     "network": {
         "interval": 5,
-        "format-wifi": " {signalStrength}%",
+        "format-wifi": "   {signalStrength}%",
         "format-ethernet": "󰊗 {ipaddr}",
         "format-disconnected": "󰖪 ",
         "format-disabled": "󰖪 ",
@@ -128,16 +130,16 @@
     "pulseaudio": {
         "format": "{volume}% {icon}",
         "format-bluetooth": "{volume}% {icon}",
-        "format-muted": "󰝟 ",
+        "format-muted": "󰝟  ",
         "format-icons": {
-            "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
-            "headphone": "",
+            "alsa_output.pci-0000_00_1f.3.analog-stereo": "   ",
+            "headphone": " 󰋋 ",
             "hands-free": " 󱡬 ",
-            "headset": "",
-            "phone": "",
+            "headset": "  ",
+            "phone": "  ",
             "portable": "",
             "car": "",
-            "default": ["󰝟 ", "", ""]
+            "default": ["󰝟 ", " ", " "," "," "]
         },
         "scroll-step": 1,
         "on-click": "pavucontrol",
@@ -158,7 +160,7 @@
     // solo si quieres forzar uno concreto.
     "backlight": {
         "format": "{percent}% {icon}",
-        "format-icons": [" ", " ", " ", " ", ""]
+        "format-icons": ["󱩏 ", "󱩐 ", "󱩑 ", "󱩒 ", "󱩒 ","󱩔 ","󱩕 ","󱩖 " ]
         // Para controlar el brillo con el scroll instala brightnessctl y añade:
         // "on-scroll-up": "brightnessctl set +5%",
         // "on-scroll-down": "brightnessctl set 5%-"
@@ -174,7 +176,7 @@
     /* Idioma y teclado (selector con wofi)                        */
     /* ---------------------------------------------------------- */
     "custom/language": {
-        "format": "{}",
+        "format": "  {}",
         "return-type": "json",
         "exec": "~/.config/hypr/scripts/input.sh status language",
         "interval": 30,
@@ -184,7 +186,7 @@
     },
 
     "custom/keyboard": {
-        "format": "{}",
+        "format": "  {}",
         "return-type": "json",
         "exec": "~/.config/hypr/scripts/input.sh status keyboard",
         "interval": 30,
@@ -197,7 +199,7 @@
     /* Fondo de pantalla (selector con wofi)                        */
     /* ---------------------------------------------------------- */
     "custom/wallpaper": {
-        "format": "󰸉",
+        "format": " 󰸉 ",
         "tooltip": true,
         "tooltip-format": "Cambiar fondo de pantalla",
         "on-click": "~/.config/hypr/scripts/wallpaper.sh"
@@ -213,5 +215,16 @@
             "blueman": "bluetooth",
             "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
         }
+    },
+
+    /* ---------------------------------------------------------- */
+    /* Menú de sesión (apagar / bloquear / suspender / salir)      */
+    /* ---------------------------------------------------------- */
+    // wofi con configuración y estilos propios: wofi/powermenu/
+    "custom/power": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Menú de sesión: apagar, bloquear, suspender, cerrar sesión",
+        "on-click": "~/.config/hypr/scripts/powermenu.sh"
     }
 }
